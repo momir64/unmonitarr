@@ -1,0 +1,5 @@
+config.yml
+state.json
+state.json.tmp
+__pycache__/
+.idea/

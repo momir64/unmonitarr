@@ -1,0 +1,22 @@
+jellyfin:
+    address: 'localhost:8096'
+    apikey: 'JELLYFIN_API_KEY'
+    user: 'JELLYFIN_USERNAME'
+    remonitor: true
+    recent_days: 30
+
+radarr:
+    enabled: true
+    address: 'localhost:7878'
+    apikey: 'RADARR_API_KEY'
+    tag: 'watched'
+    unmonitor: true
+    delete_file: false
+
+sonarr:
+    enabled: true
+    address: 'localhost:8989'
+    apikey: 'SONARR_API_KEY'
+    tag: 'watched'
+    unmonitor: true
+    delete_file: false

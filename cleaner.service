@@ -1,0 +1,11 @@
+[Unit]
+Description=Jellyfin watched cleaner
+After=network-online.target jellyfin.service sonarr.service radarr.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/cleaner
+ExecStart=/usr/bin/python3 /opt/cleaner/cleaner.py
+Environment=PYTHONUNBUFFERED=1
+TimeoutStartSec=10min
