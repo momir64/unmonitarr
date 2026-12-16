@@ -23,15 +23,19 @@ sudo apt install python3-requests python3-yaml
 ## Install
 
 ```bash
-sudo mkdir -p /opt/cleaner
-sudo cp cleaner.py /opt/cleaner/
-sudo cp config.example.yml /opt/cleaner/config.yml
-sudo chmod 600 /opt/cleaner/config.yml
-sudo nano /opt/cleaner/config.yml
-sudo cp cleaner.service cleaner.timer /etc/systemd/system/
+sudo useradd --system --user-group --no-create-home --shell /usr/sbin/nologin unmonitarr
+sudo mkdir -p /opt/unmonitarr
+sudo cp unmonitarr.py /opt/unmonitarr/
+sudo cp config.example.yml /opt/unmonitarr/config.yml
+sudo nano /opt/unmonitarr/config.yml
+sudo chown -R unmonitarr:unmonitarr /opt/unmonitarr
+sudo chmod 600 /opt/unmonitarr/config.yml
+sudo cp unmonitarr.service unmonitarr.timer /etc/systemd/system/
 sudo systemctl daemon-reload
-sudo systemctl enable --now cleaner.timer
+sudo systemctl enable --now unmonitarr.timer
 ```
+
+It runs as its own user and can only write to `/opt/unmonitarr`.
 
 API keys:
 
@@ -59,13 +63,13 @@ API keys:
 Run once and see the output:
 
 ```bash
-sudo systemctl start cleaner && sudo journalctl -u cleaner -n 40 --no-pager
+sudo systemctl start unmonitarr && sudo journalctl -u unmonitarr -n 40 --no-pager
 ```
 
 Check when it runs next:
 
 ```bash
-systemctl list-timers cleaner.timer
+systemctl list-timers unmonitarr.timer
 ```
 
-To change the interval, edit `OnUnitActiveSec` in `/etc/systemd/system/cleaner.timer`, then run `sudo systemctl daemon-reload && sudo systemctl restart cleaner.timer`.
+To change the interval, edit `OnUnitActiveSec` in `/etc/systemd/system/unmonitarr.timer`, then run `sudo systemctl daemon-reload && sudo systemctl restart unmonitarr.timer`.

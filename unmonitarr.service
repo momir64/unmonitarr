@@ -1,0 +1,36 @@
+[Unit]
+Description=unmonitarr
+After=network-online.target jellyfin.service sonarr.service radarr.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=unmonitarr
+Group=unmonitarr
+WorkingDirectory=/opt/unmonitarr
+ExecStart=/usr/bin/python3 /opt/unmonitarr/unmonitarr.py
+Environment=PYTHONUNBUFFERED=1
+TimeoutStartSec=10min
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+LockPersonality=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+CapabilityBoundingSet=
+AmbientCapabilities=
+ReadWritePaths=/opt/unmonitarr
+ReadOnlyPaths=/opt/unmonitarr/unmonitarr.py
+InaccessiblePaths=-/mnt -/srv -/var/www
